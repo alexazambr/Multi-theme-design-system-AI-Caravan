@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* ── SSR-safe defaults (Core) — present before JS hydrates data-brand ─── */
+:root {
+  --color-brand-primary:              #0044CC;
+  --color-brand-primary-hover:        #2448BC;
+  --color-brand-primary-subtle:       #E5F2FF;
+  --color-brand-background:           #B8D8F5;
+  --color-brand-secondary-background: #9ED0EC;
+  --color-brand-surface:              #FFFFFF;
+  --color-brand-surface-raised:       #E5F2FF;
+  --color-brand-subtle:               #EEF5FC;
+  --color-brand-foreground:           #03182E;
+  --color-brand-muted:                #5C7D97;
+  --color-brand-on-primary:           #FFFFFF;
+  --color-brand-border:               #BDD4E8;
+  --color-brand-focus:                rgba(0, 68, 204, 0.25);
+  --color-success:                    #14802A;
+  --color-warning:                    #A84000;
+  --color-danger:                     #C01515;
+  --font-brand:                       var(--font-inter, 'Inter'), sans-serif;
+  --radius-button:                    16px;
+  --radius-card:                      12px;
+  --radius-input:                     14px;
+  --radius-badge:                     9999px;
+  --shadow-sm:                        0 1px 3px 0 rgba(17, 24, 39, 0.08);
+  --shadow-md:                        0 4px 16px 0 rgba(17, 24, 39, 0.10);
+}
+
+/* ── Brand token definitions (Core / Vibe / Night) ─────────────────────── */
+[data-brand="core"] {
+  --color-brand-primary:              #0044CC;
+  --color-brand-primary-hover:        #2448BC;
+  --color-brand-primary-subtle:       #E5F2FF;
+  --color-brand-background:           #B8D8F5;
+  --color-brand-secondary-background: #9ED0EC;
+  --color-brand-surface:              #FFFFFF;
+  --color-brand-surface-raised:       #E5F2FF;
+  --color-brand-subtle:               #EEF5FC;
+  --color-brand-foreground:           #03182E;
+  --color-brand-muted:                #5C7D97;
+  --color-brand-on-primary:           #FFFFFF;
+  --color-brand-border:               #BDD4E8;
+  --color-brand-focus:                rgba(0, 68, 204, 0.25);
+  --color-success:                    #14802A;
+  --color-warning:                    #A84000;
+  --color-danger:                     #C01515;
+  --font-brand:                       var(--font-inter, 'Inter'), sans-serif;
+  --radius-button:                    16px;
+  --radius-card:                      12px;
+  --radius-input:                     14px;
+  --radius-badge:                     9999px;
+  --shadow-sm:                        0 1px 3px 0 rgba(17, 24, 39, 0.08);
+  --shadow-md:                        0 4px 16px 0 rgba(17, 24, 39, 0.10);
+}
+
+[data-brand="vibe"] {
+  --color-brand-primary:              #6820D4;
+  --color-brand-primary-hover:        #8929CC;
+  --color-brand-primary-subtle:       #F8F0FF;
+  --color-brand-background:           #DCC4F8;
+  --color-brand-secondary-background: #C8ABF4;
+  --color-brand-surface:              #FFFFFF;
+  --color-brand-surface-raised:       #F0E8FF;
+  --color-brand-subtle:               #F4EFFE;
+  --color-brand-foreground:           #14003A;
+  --color-brand-muted:                #7653B2;
+  --color-brand-on-primary:           #FFFFFF;
+  --color-brand-border:               #C4A0EE;
+  --color-brand-focus:                rgba(104, 32, 212, 0.25);
+  --color-success:                    #059669;
+  --color-warning:                    #D94E0A;
+  --color-danger:                     #E01878;
+  --font-brand:                       var(--font-dm-sans, 'DM Sans'), sans-serif;
+  --radius-button:                    12px;
+  --radius-card:                      16px;
+  --radius-input:                     12px;
+  --radius-badge:                     9999px;
+  --shadow-sm:                        0 1px 3px 0 rgba(36, 22, 47, 0.08);
+  --shadow-md:                        0 4px 16px 0 rgba(36, 22, 47, 0.12);
+}
+
+[data-brand="night"] {
+  --color-brand-primary:              #0ED4BC;
+  --color-brand-primary-hover:        #5564E8;
+  --color-brand-primary-subtle:       #0D3030;
+  --color-brand-background:           #0D3C38;
+  --color-brand-secondary-background: #0A4C40;
+  --color-brand-surface:              #061E1E;
+  --color-brand-surface-raised:       #0D2828;
+  --color-brand-subtle:               #010E0E;
+  --color-brand-foreground:           #D5F5F0;
+  --color-brand-muted:                #7AAFA8;
+  --color-brand-on-primary:           #FFFFFF;
+  --color-brand-border:               #0B7060;
+  --color-brand-focus:                rgba(14, 212, 188, 0.35);
+  --color-success:                    #00D48A;
+  --color-warning:                    #FFBB00;
+  --color-danger:                     #FF4466;
+  --font-brand:                       var(--font-sora, 'Sora'), sans-serif;
+  --radius-button:                    14px;
+  --radius-card:                      18px;
+  --radius-input:                     14px;
+  --radius-badge:                     9999px;
+  --shadow-sm:                        0 1px 4px 0 rgba(0, 0, 0, 0.30);
+  --shadow-md:                        0 4px 16px 0 rgba(0, 0, 0, 0.40);
+}
+
+/* ── Tailwind theme bridge ─────────────────────────────────────────────── */
+@theme inline {
+  --font-brand: var(--font-brand);
+
+  --color-brand-primary:              var(--color-brand-primary);
+  --color-brand-primary-hover:        var(--color-brand-primary-hover);
+  --color-brand-primary-subtle:       var(--color-brand-primary-subtle);
+  --color-brand-background:           var(--color-brand-background);
+  --color-brand-secondary-background: var(--color-brand-secondary-background);
+  --color-brand-surface:              var(--color-brand-surface);
+  --color-brand-surface-raised:       var(--color-brand-surface-raised);
+  --color-brand-subtle:               var(--color-brand-subtle);
+  --color-brand-foreground:           var(--color-brand-foreground);
+  --color-brand-muted:                var(--color-brand-muted);
+  --color-brand-on-primary:           var(--color-brand-on-primary);
+  --color-brand-border:               var(--color-brand-border);
+  --color-brand-focus:                var(--color-brand-focus);
+  --color-success:                    var(--color-success);
+  --color-warning:                    var(--color-warning);
+  --color-danger:                     var(--color-danger);
+
+  --radius-brand-button: var(--radius-button);
+  --radius-brand-card:   var(--radius-card);
+  --radius-brand-input:  var(--radius-input);
+  --radius-brand-badge:  var(--radius-badge);
+
+  --shadow-brand-sm: var(--shadow-sm);
+  --shadow-brand-md: var(--shadow-md);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+body {
+  background: var(--color-brand-surface);
+  color: var(--color-brand-foreground);
+  font-family: var(--font-brand);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-brand-focus);
+  outline-offset: 2px;
+}
+
+/* ── Loading bar shimmer ───────────────────────────────────────────────── */
+@keyframes loading-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.loading-progress {
+  background: linear-gradient(
+    90deg,
+    var(--color-brand-primary) 25%,
+    var(--color-brand-primary-hover) 50%,
+    var(--color-brand-primary) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.8s ease-in-out infinite;
+}
